@@ -34,7 +34,11 @@ Otherwise, switch out the path to HaplotypeCaller with a path to a blacklist pan
 ```
 sh Filter.sh /path/to/output_directory /path/to/panel_1 False /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory True /path/to/panel_2
 ```
-
+If you would rather not run the later steps of panel filtering (of which also include strict 1000G masks and removal of mutations near/at SV/InDel regions), then simply declare the field false: 
+fields. Panel filtering is only possible with hg19 as of now. If you have a matched normal: 
+```
+sh Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory False 
+```
 4. Run `Annotate.sh`. If you have a matched normal: 
 ```
 sh Annotate.sh /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv /path/to/HaplotypeCaller_directory
