@@ -2,7 +2,7 @@ This is a tutorial for running the filtering steps of this pipeline without call
 
 **This tutorial assumes that you have at least one Mutect2 VCF file and the corresponding BAM file. It also assumes that the Mutect2 VCF file has the same basename as the BAM file. If you have matched normals, the HaplotypeCaller output VCFs should also match the basename of the matched normals.** 
 
-For example: my tumor file could be called `tumor.bam`, the Mutect2 VCF would be `tumor.vcf`. The normal would be `normal.bam`, and the HaplotypeCaller VCf would be `normal.vcf`. In my csv, I would then put `/path/to/tumor.bam` and `/path/to/normal.bam` under the respective columns. 
+For example: my tumor file could be called `tumor.bam`, the Mutect2 VCF would be `tumor.vcf`. The normal could be `normal.bam`, and the HaplotypeCaller VCf would be `normal.vcf`. In my csv, I would then put `/path/to/tumor.bam` and `/path/to/normal.bam` under the respective columns. 
 
 **Also, you should still following the preprocessing steps to set up Annovar databases regardless.** 
 
