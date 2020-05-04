@@ -12,7 +12,7 @@ We provide example Bash commands here.
 ```
 cd /path/to/Mutect2_directory
 for file in /path/to/Mutect2_directory/*.vcf; do 
-    sample=$(basename file | cut -d'.' -f1)
+    sample=$(basename $file | cut -d'.' -f1)
     mkdir -p sample
     mv ${sample}.* sample
 done
