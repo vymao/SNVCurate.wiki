@@ -12,9 +12,9 @@ We provide example Bash commands here.
 ```
 cd /path/to/Mutect2_directory
 for file in /path/to/Mutect2_directory/*.vcf; do 
-    sample=$(basename $file | cut -d'.' -f1)
-    mkdir -p sample
-    mv ${sample}.* sample
+    sample=$(basename ${file} | cut -d'.' -f1)
+    mkdir -p /path/to/Mutect2_directory/sample
+    mv ${file} /path/to/Mutect2_directory/sample
 done
 ```
 
