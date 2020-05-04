@@ -1,1 +1,1 @@
-Welcome to the SNVCurate wiki!
+This is a collection of documents to help run this pipeline. Please see the sidebar for specific tutorials.
