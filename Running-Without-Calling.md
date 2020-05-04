@@ -13,7 +13,7 @@ We provide example Bash commands here.
 for file in /path/to/Mutect2_directory/*.vcf; do 
     sample=$(basename ${file} | cut -d'.' -f1)
     mkdir -p /path/to/Mutect2_directory/${sample}
-    mv ${file} /path/to/Mutect2_directory/${sample}
+    mv /path/to/Mutect2_directory/${sample}.* /path/to/Mutect2_directory/${sample}
 done
 ```
 
