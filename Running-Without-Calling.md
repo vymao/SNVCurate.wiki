@@ -8,7 +8,7 @@ For example: my tumor file could be called `tumor.bam`, the Mutect2 VCF would be
 
 We provide example Bash commands here.
 
-1. in directory with the Mutect2 VCF(s) (which should be a new directory without anything else), create a new subdirectory with the name of each sample by splitting the name of the BAM file and using the basename of the BAM file. Move each VCF into its corresponding subdirectory. This is done since processing of files takes place within each subdirectory, preventing it from being too cluttered otherwise. Repeat this step with MuSE files if applicable. 
+**1.** In directory with the Mutect2 VCF(s) (which should be a new directory without anything else), create a new subdirectory with the name of each sample by splitting the name of the BAM file and using the basename of the BAM file. Move each VCF into its corresponding subdirectory. This is done since processing of files takes place within each subdirectory, preventing it from being too cluttered otherwise. Repeat this step with MuSE files if applicable. 
 ```
 for file in /path/to/Mutect2_directory/*.vcf; do 
     sample=$(basename file | cut -d'.' -f1)
@@ -17,7 +17,7 @@ for file in /path/to/Mutect2_directory/*.vcf; do
 done
 ```
 
-2. Run `Intersect.sh`. 
+**2.** Run `Intersect.sh`. 
 ```
 sh Intersect.sh /path/to/output_directory /path/to/Mutect2_directory /path/to/MuSE_directory
 ```
@@ -26,7 +26,7 @@ If you do not have a MuSE file, then just leave the last field blank:
 sh Intersect.sh /path/to/output_directory /path/to/Mutect2_directory 
 ```
 
-3. Run `Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. Panel filtering is only possible with hg19 as of now. If you have a matched normal: 
+**3.** Run `Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. Panel filtering is only possible with hg19 as of now. If you have a matched normal: 
 ```
 sh Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory True /path/to/panel
 ```
@@ -39,7 +39,7 @@ fields. Panel filtering is only possible with hg19 as of now. If you have a matc
 ```
 sh Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory False 
 ```
-4. Run `Annotate.sh`. If you have a matched normal: 
+**4.** Run `Annotate.sh`. If you have a matched normal: 
 ```
 sh Annotate.sh /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv /path/to/HaplotypeCaller_directory
 ```
