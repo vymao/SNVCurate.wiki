@@ -10,7 +10,6 @@ We provide example Bash commands here.
 
 **1.** In directory with the Mutect2 VCF(s) (which should be a new directory without anything else), create a new subdirectory with the name of each sample by splitting the name of the BAM file and using the basename of the BAM file. Move each VCF into its corresponding subdirectory. This is done since processing of files takes place within each subdirectory, preventing it from being too cluttered otherwise. Repeat this step with MuSE files if applicable. 
 ```
-cd /path/to/Mutect2_directory
 for file in /path/to/Mutect2_directory/*.vcf; do 
     sample=$(basename ${file} | cut -d'.' -f1)
     mkdir -p /path/to/Mutect2_directory/sample
