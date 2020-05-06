@@ -8,14 +8,8 @@ For example: my tumor file could be called `tumor.bam`, the Mutect2 VCF would be
 
 We provide example Bash commands here.
 
-**1.** In directory with the Mutect2 VCF(s) (which should be a new directory without anything else), create a new subdirectory with the name of each sample by splitting the name of the BAM file and using the basename of the BAM file. Move each VCF into its corresponding subdirectory. This is done since processing of files takes place within each subdirectory, preventing it from being too cluttered otherwise. Repeat this step with MuSE files if applicable. 
-```
-for file in /path/to/Mutect2_directory/*.vcf; do 
-    sample=$(basename ${file} | cut -d'.' -f1)
-    mkdir -p /path/to/Mutect2_directory/${sample}
-    mv /path/to/Mutect2_directory/${sample}.* /path/to/Mutect2_directory/${sample}
-done
-```
+
+**1.** Use `/postProcessing/cleanFiles.py` to generate the proper file structure and tumor-normal matched csv. **Use these newly created directories in the following steps.**
 
 **2.** Run `Intersect.sh`. 
 ```
