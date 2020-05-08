@@ -10,11 +10,11 @@ conda activate SNVCurate
 ```
 3. Run `RenameBAMsample.sh` to reconfigure the BAM sample name to single tumor/normal. You should use this directory as the source of BAM files for later steps.
 ```
-sh RenameBAMsample.sh /path/to/bam_files /path/to/empty/directory/for/renamed_bams
+sh RenameBAMsample.sh [BAM_FILES_DIRECTORY] [NEW_RENAMED_BAM_DIRECTORY]
 ```
 4. Run `SetupDatabases.sh` to setup links to relevant Annovar databases. 
 ```
-sh SetupDatabases.sh /path/to/empty/directory/for/databases hg19 /path/to/databases
+sh SetupDatabases.sh [PATH_TO_NEW_DATABASE_DIRECTORY] hg19 [DIRECTORY_OF_ALL_ANNOVAR_DATABASES]
 ```
 5. Activate the environment. 
 
