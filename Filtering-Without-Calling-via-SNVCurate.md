@@ -10,38 +10,38 @@ srun --pty -t 0-2:0:0 --mem 5G -p interactive /bin/bash
 ```
 **2.** Use `postProcessing/cleanFiles.py` to generate the proper file structure and tumor-normal matched csv. **Use these newly created directories in the following steps.** Note that not all flags are mandatory; just use the ones that you have files for.
 ```
-python3 postProcessing/cleanFiles.py -mutect_path /path/to/mutect_output -muse_path /path/to/muse_output -haplotypecaller_path /path/to/haplotypecaller_output -bam_path /path/to/bam_and_bai_output -out /path/to/csv_output -csv info.csv
+python3 postProcessing/cleanFiles.py -mutect_path [NEW_MUTECT_CALLS_DIRECTORY] -muse_path [NEW_MUSE_CALLS_DIRECTORY] -haplotypecaller_path [NEW_HAPLOTYPECALLER_CALLS_DIRECTORY] -bam_path [NEW_BAM/BAI_DIRECTORY] -out [TUMOR/NORMAL_MATCHED_CSV_OUTPUT_DIRECTORY] -csv info.csv
 ```
 
 **3.** Run `postProcessing/Intersect.sh`. 
 ```
-sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory /path/to/MuSE_directory
+sh postProcessing/Intersect.sh [FILTERING_OUTPUT_DIRECTORY] [MUTECT_CALLS_DIRECTORY] [MUSE_CALLS_DIRECTORY]
 ```
 If you do not have a MuSE file, then just leave the last field blank: 
 ```
-sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory 
+sh postProcessing/Intersect.sh [FILTERING_OUTPUT_DIRECTORY] [MUTECT_CALLS_DIRECTORY]
 ```
 
 **4.** Run `postProcessing/Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
 ```
-sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script True /path/to/panel
+sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [HAPLOTYPECALLER_CALLS_DIRECTORY] True [TUMOR/NORMAL_MATCHED_CSV] 2 5 0.01 0.0001 hg19 [NEW_DATABASES_DIRECTORY] [RENAMED_BAMS] [ANNOVAR.pl] True [PANEL.vcf]
 ```
 Otherwise, switch out the path to HaplotypeCaller with a path to a blacklist panel filter. Here, any mutation found in intersection will be removed if found in this panel. If you wish to also filter using another panel, you may include it in the `/path/to/panel_2`; otherwise, just input the first panel path. 
 ```
-sh postProcessing/Filter.sh /path/to/output_directory /path/to/panel_1 False /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script True /path/to/panel_2
+sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [PANEL1.vcf] True [TUMOR/NORMAL_MATCHED_CSV] 2 5 0.01 0.0001 hg19 [NEW_DATABASES_DIRECTORY] [RENAMED_BAMS] [ANNOVAR.pl] True [PANEL2.vcf]
 ```
 If you would rather not run the later steps of panel filtering (of which also include strict 1000G masks and removal of mutations near/at SV/InDel regions), then simply declare the field false: 
-fields. Panel filtering is only possible with hg19 as of now. If you have a matched normal: 
+fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
 ```
-sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script False 
+sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [HAPLOTYPECALLER_CALLS_DIRECTORY] True [TUMOR/NORMAL_MATCHED_CSV] 2 5 0.01 0.0001 hg19 [NEW_DATABASES_DIRECTORY] [RENAMED_BAMS] [ANNOVAR.pl] False 
 ```
 **5.** Run `postProcessing/Annotate.sh`. If you have a matched normal: 
 ```
-sh postProcessing/Annotate.sh /path/to/Annovar_Perl_script /path/to/databases_directory /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv /path/to/HaplotypeCaller_directory
+sh postProcessing/Annotate.sh [ANNOVAR.pl] [NEW_DATABASES_DIRECTORY] [FILTERING_OUTPUT_DIRECTORY] [MUTECT_CALLS_DIRECTORY] hg19 [TUMOR/NORMAL_MATCHED_CSV] [HAPLOTYPECALLER_CALLS_DIRECTORY]
 ```
 Otherwise: 
 ```
-sh postProcessing/Annotate.sh /path/to/Annovar_Perl_script /path/to/databases_directory /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv 
+sh postProcessing/Annotate.sh [ANNOVAR.pl] [NEW_DATABASES_DIRECTORY] [FILTERING_OUTPUT_DIRECTORY] [MUTECT_CALLS_DIRECTORY] hg19 [TUMOR/NORMAL_MATCHED_CSV] 
 ```
 
 ### Script Information: 
