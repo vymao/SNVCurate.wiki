@@ -2,7 +2,7 @@ This is a tutorial for running the filtering steps of this pipeline without call
 
 **You should still following the preprocessing steps to set up Annovar databases regardless.** 
 
-We provide example Bash commands here.
+We provide example Bash and SLURM commands here.
 
 **1.** Load an interactive session with >2G memory:  
 ```
