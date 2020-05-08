@@ -4,13 +4,16 @@ This is a tutorial for running the filtering steps of this pipeline without call
 
 We provide example Bash commands here.
 
-
-**1.** Use `postProcessing/cleanFiles.py` to generate the proper file structure and tumor-normal matched csv. **Use these newly created directories in the following steps.** Note that not all flags are mandatory; just use the ones that you have files for.
+**1.** Load an interactive session with >2G memory:  
+```
+srun --pty -t 0-2:0:0 --mem 5G -p interactive /bin/bash
+```
+**2.** Use `postProcessing/cleanFiles.py` to generate the proper file structure and tumor-normal matched csv. **Use these newly created directories in the following steps.** Note that not all flags are mandatory; just use the ones that you have files for.
 ```
 python3 postProcessing/cleanFiles.py -mutect_path /path/to/mutect_output -muse_path /path/to/muse_output -haplotypecaller_path /path/to/haplotypecaller_output -bam_path /path/to/bam_and_bai_output -out /path/to/csv_output -csv info.csv
 ```
 
-**2.** Run `postProcessing/Intersect.sh`. 
+**3.** Run `postProcessing/Intersect.sh`. 
 ```
 sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory /path/to/MuSE_directory
 ```
@@ -19,7 +22,7 @@ If you do not have a MuSE file, then just leave the last field blank:
 sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory 
 ```
 
-**3.** Run `postProcessing/Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
+**4.** Run `postProcessing/Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
 ```
 sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script True /path/to/panel
 ```
@@ -32,7 +35,7 @@ fields. Panel filtering is only possible with hg19 as of now. If you have a matc
 ```
 sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script False 
 ```
-**4.** Run `postProcessing/Annotate.sh`. If you have a matched normal: 
+**5.** Run `postProcessing/Annotate.sh`. If you have a matched normal: 
 ```
 sh postProcessing/Annotate.sh /path/to/Annovar_Perl_script /path/to/databases_directory /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv /path/to/HaplotypeCaller_directory
 ```
