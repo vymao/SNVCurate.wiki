@@ -1,21 +1,39 @@
 ### Post-Processing tutorial (under `SNVCurate/postProcessing/`): 
 This is a tutorial for processing the calls made by the scripts in SNVCurate. Note that `Filter.sh` and `Annotate.sh` will submit SLURM batch jobs, which you should wait for to finish until moving to the next step. To change the parameters of the SLURM batch jobs (ie. time, queue, node count, etc.), change the parameters of the headers of the scripts `runRenaming.sh`, `postProcessing/runAnnotate.sh`, and `postProcessing/RunFilter.sh`. 
 
-1. Load an interactive session with >2G memory:  
+**1.** Load an interactive session with >2G memory:  
 ```
 srun --pty -t 0-2:0:0 --mem 5G -p interactive /bin/bash
 ```
-2. Run the script `Intersect.sh` to intersect the two calls. 
+**2.** Run `postProcessing/Intersect.sh`. 
 ```
-sh Intersect.sh /path/to/filtering_output_directory /path/to/Mutect2_output_directory /path/to/MuSE_output_directory
+sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory /path/to/MuSE_directory
 ```
-2. Run the script `Filter.sh` to filter the intersection.
+If you do not have a MuSE file, then just leave the last field blank: 
 ```
-sh Filter.sh /path/to/filtering_output_directory /path/to/HaplotypeCaller_output_directory True /path/to/tumor_normal.csv 4 10 0.05 0.01 hg19 /path/to/databases /path/to/bam_files /path/to/Annovar.pl True /path/to/panel
+sh postProcessing/Intersect.sh /path/to/output_directory /path/to/Mutect2_directory 
 ```
-3. Run the script `Annotate.sh` to finish. 
+
+**3.** Run `postProcessing/Filter.sh`. Please see the Information about relevant scripts in the ReadMe for more information about specific fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
 ```
-sh Annotate.sh /path/to/Annovar.pl /path/to/created/directory/for/databases /path/to/filtering_output_directory /path/to/Mutect2_output_directory hg19 /path/to/tumor_normal.csv /path/to/HaplotypeCaller_output_directory 
+sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script True /path/to/panel
+```
+Otherwise, switch out the path to HaplotypeCaller with a path to a blacklist panel filter. Here, any mutation found in intersection will be removed if found in this panel. If you wish to also filter using another panel, you may include it in the `/path/to/panel_2`; otherwise, just input the first panel path. 
+```
+sh postProcessing/Filter.sh /path/to/output_directory /path/to/panel_1 False /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script True /path/to/panel_2
+```
+If you would rather not run the later steps of panel filtering (of which also include strict 1000G masks and removal of mutations near/at SV/InDel regions), then simply declare the field false: 
+fields. Panel filtering is only possible with hg19 as of now. If you have a matched normal: 
+```
+sh postProcessing/Filter.sh /path/to/output_directory /path/to/HaplotypeCaller_directory True /path/to/csv 2 5 0.01 0.0001 hg19 /path/to/databases_directory /path/to/BAM_directory /path/to/Annovar_Perl_script False 
+```
+**4.** Run `postProcessing/Annotate.sh`. If you have a matched normal: 
+```
+sh postProcessing/Annotate.sh /path/to/Annovar_Perl_script /path/to/databases_directory /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv /path/to/HaplotypeCaller_directory
+```
+Otherwise: 
+```
+sh postProcessing/Annotate.sh /path/to/Annovar_Perl_script /path/to/databases_directory /path/to/output_directory /path/to/Mutect2_directory hg19 /path/to/csv 
 ```
 ### Script Information
 1. `Intersect.sh`: Bash script to organize and intersect the calls by MuTecT and MuSE. 
