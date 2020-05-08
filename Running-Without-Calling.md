@@ -11,7 +11,7 @@ We provide example Bash commands here.
 
 **1.** Use `/postProcessing/cleanFiles.py` to generate the proper file structure and tumor-normal matched csv. **Use these newly created directories in the following steps.** Note that not all flags are mandatory; just use the ones that you have files for.
 ```
-sh /postProcessing/cleanFiles.py -mutect_path /path/to/mutect_output -muse_path /path/to/muse_output -haplotypecaller_path /path/to/haplotypecaller_output -bam_path /path/to/bam_and_bai_output -out /path/to/csv_output -csv info.csv
+python3 /postProcessing/cleanFiles.py -mutect_path /path/to/mutect_output -muse_path /path/to/muse_output -haplotypecaller_path /path/to/haplotypecaller_output -bam_path /path/to/bam_and_bai_output -out /path/to/csv_output -csv info.csv
 ```
 
 **2.** Run `/postProcessing/Intersect.sh`. 
