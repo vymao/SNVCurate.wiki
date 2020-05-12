@@ -1,5 +1,8 @@
 ### Calling tutorial(under `SNVCurate/calling/`): 
 This is a tutorial for calling using Mutect2, MuSE, and HaplotypeCaller. Not all of these steps are necessary except Mutect2. We provide examples commands in Bash and SLURM. 
+
+These scripts require Python3 and Java. Please install or load these before running anything below. 
+
 1. Load an interactive session with >2G memory:  
 ```
 srun --pty -t 0-2:0:0 --mem 5G -p interactive /bin/bash
