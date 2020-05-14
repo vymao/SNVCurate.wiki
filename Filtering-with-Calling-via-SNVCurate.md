@@ -20,7 +20,7 @@ sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [HAPLOTYPECALLER_CALLS_
 ```
 Otherwise, switch out the path to HaplotypeCaller with a path to a blacklist panel filter. Here, any mutation found in intersection will be removed if found in this panel. If you wish to also filter using another panel, you may include it in the `/path/to/panel_2`; otherwise, just input the first panel path. 
 ```
-sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [PANEL1.vcf] True [TUMOR/NORMAL_MATCHED_CSV] 2 5 0.01 0.0001 hg19 [NEW_DATABASES_DIRECTORY] [RENAMED_BAMS] [ANNOVAR.pl] True [PANEL2.vcf]
+sh postProcessing/Filter.sh [FILTERING_OUTPUT_DIRECTORY] [PANEL1.vcf] False [TUMOR/NORMAL_MATCHED_CSV] 2 5 0.01 0.0001 hg19 [NEW_DATABASES_DIRECTORY] [RENAMED_BAMS] [ANNOVAR.pl] True [PANEL2.vcf]
 ```
 If you would rather not run the later steps of panel filtering (of which also include strict 1000G masks and removal of mutations near/at SV/InDel regions), then simply declare the field false: 
 fields. **Panel filtering is only possible with hg19 as of now.** If you have a matched normal: 
