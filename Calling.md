@@ -13,7 +13,7 @@ python3 Mutect2_read.py -tumor /path/to/bam_files -normal /path/to/bam_files -ou
 ```
 3. If you desire higher specifity for somatic calls (recommended), run MuSE using `MuSE_read.py`. 
 ```
-python3 MuSE_read.py -tumor -tumor /path/to/bam_files -normal /path/to/bam_files -out /path/to/MuSE_output_directory -csv /path/to/tumor_normal.csv --mail_user victor_mao@hms.harvard.edu -data_type WES -r1 1 -r2 2 -p medium
+python3 MuSE_read.py -tumor /path/to/bam_files -normal /path/to/bam_files -out /path/to/MuSE_output_directory -csv /path/to/tumor_normal.csv --mail_user victor_mao@hms.harvard.edu -data_type WES -r1 1 -r2 2 -p medium
 ```
 4. If there are matched normals, run HaplotypeCaller on these normals using `HaplotypeCaller_read.py`.
 ```
